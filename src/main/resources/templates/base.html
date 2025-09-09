@@ -1,0 +1,378 @@
+< <!DOCTYPE html>
+<html lang="en" xmlns:th="www.thymleaf.org"
+ th:fragment="layout(title,content)">
+<head>
+<meta charset="UTF-8">
+<title th:replace="${title}">Insert title here</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+ rel="stylesheet" 
+ integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" 
+ crossorigin="anonymous">
+ <link rel="stylesheet" 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" 
+integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" 
+crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #f0f4f8, #e5e7eb);
+      overflow-x: hidden;
+    }
+
+    .animated-text {
+      font-size: 2.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid rgba(255, 255, 255, 0.75);
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      display: inline-block;
+      position: relative;
+    }
+
+    .typed-text {
+      display: inline-block;
+      animation: typing 3s steps(12) infinite, blink 0.7s step-end infinite alternate;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .cursor {
+      display: inline-block;
+      color: white;
+      animation: blink 0.7s step-end infinite;
+      font-weight: bold;
+      font-size: 2.5rem;
+    }
+
+    @keyframes typing {
+      0% { width: 0; }
+      50% { width: 12ch; }
+      100% { width: 0; }
+    }
+
+    @keyframes blink {
+      from, to { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    .hero-bg {
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  overflow: hidden;
+  position: relative;
+}
+.hero-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  position: relative;
+  overflow: hidden;
+  padding-top: 100px;
+}
+
+.wave-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  line-height: 0;
+}
+.wave-divider svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.img-wrapper {
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+    .hero-bg::before,
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 20%, transparent 70%);
+      animation: rotateBg 40s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes rotateBg {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .fade-in { animation: fadeIn 1.5s ease-out both; position: relative; z-index: 1; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .stat-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: linear-gradient(to right, #ffffff, #f1f5f9);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .social-icons i {
+      transition: color 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .social-icons i:hover {
+      color: #ffffff;
+      transform: scale(1.2);
+    }
+
+    .floating-shapes span {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: floatAnim 25s linear infinite;
+    }
+
+    .floating-shapes span:nth-child(1) {
+      width: 120px; height: 120px; background: #fff; top: 20%; left: 10%; animation-delay: 0s;
+    }
+
+    .floating-shapes span:nth-child(2) {
+      width: 60px; height: 60px; background: #e0e7ff; top: 40%; left: 60%; animation-delay: 5s;
+    }
+
+    .floating-shapes span:nth-child(3) {
+      width: 90px; height: 90px; background: #c7d2fe; top: 70%; left: 30%; animation-delay: 10s;
+    }
+
+    @keyframes floatAnim {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(-1000px) rotate(720deg); }
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 2rem;
+      color: #1f2937;
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .about-box, .skills-box {
+      background: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .about-box:hover, .skills-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .progress-bar { background-color: #6366f1; }
+
+    .fade-in-card {
+      animation: fadeInUpCard 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInUpCard {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-card img {
+      border-top-left-radius: 0.5rem;
+      border-top-right-radius: 0.5rem;
+    }
+    
+     .nav-link.active {
+            border-bottom: 2px solid #00f0ff;
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            margin-left: 40px;
+            padding-left: 40px;
+            border-left: 4px solid #00f0ff;
+        }
+
+        .timeline-step {
+           
+              position: relative;
+            margin-bottom: 60px;
+              opacity: 0.7;
+            transform: scale(0.9);
+            transition: all 0.4s ease;
+            animation: pulseDot 2s infinite ease-in-out;
+           
+        }
+        
+        
+           @keyframes dotGlow {
+            0% { box-shadow: 0 0 8px #00f0ff; }
+            100% { box-shadow: 0 0 20px #00f0ff; }
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background-color: #00f0ff;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #00f0ff;
+            z-index: 1;
+            
+        }
+
+        .section-title {
+             color: #ff5f96;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+             background-color:  #1c1c1c;
+            padding: 2rem;
+            margin-bottom: 4rem;           
+            border-radius: 16px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #9aefff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); 
+            transition: transform 0.4s ease;
+             
+        }
+
+        .info-box:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 25px #00f0ff88;
+        }
+
+        h2 span {
+            color: #00f0ff;
+        }
+         
+         
+         
+           
+             .footer-section {
+  animation: fadeInFooter 1s ease-in-out;
+}
+
+.footer-section a:hover {
+  color: #00f0ff !important;
+  transition: all 0.3s ease;
+}
+
+.footer-section .social-icons i:hover {
+  color: #00f0ff !important;
+  transform: scale(1.2);
+}
+
+@keyframes fadeInFooter {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+           
+           
+           
+            
+        
+        
+        
+        
+        
+  </style>
+ 
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/"> <i class="fa-solid fa-book"></i> Enotes</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/"><i class="fa-solid fa-house"></i> Home</a>
+        </li>
+        
+         <th:block th:if="${user!=null}"> 
+        <li class="nav-item"><a class="nav-link" href="/user/addNotes"><i class="fa-solid fa-plus"></i> Add</a></li>
+         <li class="nav-item"> <a class="nav-link" href="/user/viewNotes"><i class="fa-solid fa-list"></i> View </a></li>
+         
+         <li class="nav-item">
+  <a class="nav-link" href="/user/other"><i class="fa-solid fa-box-open"></i> Other</a>
+</li>
+         
+         
+        </th:block>
+      </ul>
+      
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        
+        <th:block th:if="${user==null}"> 
+        
+       <li class="nav-item">  <a href="register" class="btn btn-sm btn-primary"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+       <li class="nav-item">  <a href="signin" class="btn btn-sm btn-primary ms-2"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+         
+         </th:block>
+         
+         
+           <th:block th:if="${user!=null}"> 
+          <li class="nav-item">  <a href="#" class="btn btn-sm btn-primary"><i class="fa-solid fa-user-plus"></i>   [[${user.name}]]</a></li>
+       <li class="nav-item">  <a href="/logout" class="btn btn-sm btn-primary ms-2"><i class="fa-solid fa-right-to-bracket"></i> Logout</a></li>
+           
+         </th:block>
+          
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+
+
+ <div th:replace="${content}"></div>
+ 
+ 
+ <script
+ src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" 
+integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+ crossorigin="anonymous"></script>
+ 
+ 
+
+</body>
+</html>

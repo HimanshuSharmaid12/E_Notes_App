@@ -1,0 +1,552 @@
+ <!DOCTYPE html>
+<html lang="en" xmlns:th="www.thymleaf.org"
+ th:replace="~{base :: layout(~{::title} , ~{::section})}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title> Index</title>
+  
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+        crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #f0f4f8, #e5e7eb);
+      overflow-x: hidden;
+    }
+
+    .animated-text {
+      font-size: 2.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid rgba(255, 255, 255, 0.75);
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      display: inline-block;
+      position: relative;
+    }
+
+    .typed-text {
+      display: inline-block;
+      animation: typing 3s steps(12) infinite, blink 0.7s step-end infinite alternate;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .cursor {
+      display: inline-block;
+      color: white;
+      animation: blink 0.7s step-end infinite;
+      font-weight: bold;
+      font-size: 2.5rem;
+    }
+
+    @keyframes typing {
+      0% { width: 0; }
+      50% { width: 12ch; }
+      100% { width: 0; }
+    }
+
+    @keyframes blink {
+      from, to { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    .hero-bg {
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  overflow: hidden;
+  position: relative;
+}
+.hero-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  position: relative;
+  overflow: hidden;
+  padding-top: 100px;
+}
+
+.wave-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  line-height: 0;
+}
+.wave-divider svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.img-wrapper {
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+    .hero-bg::before,
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 20%, transparent 70%);
+      animation: rotateBg 40s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes rotateBg {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .fade-in { animation: fadeIn 1.5s ease-out both; position: relative; z-index: 1; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .stat-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: linear-gradient(to right, #ffffff, #f1f5f9);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .social-icons i {
+      transition: color 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .social-icons i:hover {
+      color: #ffffff;
+      transform: scale(1.2);
+    }
+
+    .floating-shapes span {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: floatAnim 25s linear infinite;
+    }
+
+    .floating-shapes span:nth-child(1) {
+      width: 120px; height: 120px; background: #fff; top: 20%; left: 10%; animation-delay: 0s;
+    }
+
+    .floating-shapes span:nth-child(2) {
+      width: 60px; height: 60px; background: #e0e7ff; top: 40%; left: 60%; animation-delay: 5s;
+    }
+
+    .floating-shapes span:nth-child(3) {
+      width: 90px; height: 90px; background: #c7d2fe; top: 70%; left: 30%; animation-delay: 10s;
+    }
+
+    @keyframes floatAnim {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(-1000px) rotate(720deg); }
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 2rem;
+      color: #1f2937;
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .about-box, .skills-box {
+      background: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .about-box:hover, .skills-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .progress-bar { background-color: #6366f1; }
+
+    .fade-in-card {
+      animation: fadeInUpCard 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInUpCard {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-card img {
+      border-top-left-radius: 0.5rem;
+      border-top-right-radius: 0.5rem;
+    }
+    
+     .nav-link.active {
+            border-bottom: 2px solid #00f0ff;
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            margin-left: 40px;
+            padding-left: 40px;
+            border-left: 4px solid #00f0ff;
+        }
+
+        .timeline-step {
+           
+              position: relative;
+            margin-bottom: 60px;
+            
+            
+            
+              opacity: 0.7;
+            transform: scale(0.9);
+            transition: all 0.4s ease;
+            animation: pulseDot 2s infinite ease-in-out;
+          
+            
+        }
+        
+        
+           @keyframes dotGlow {
+            0% { box-shadow: 0 0 8px #00f0ff; }
+            100% { box-shadow: 0 0 20px #00f0ff; }
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background-color: #00f0ff;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #00f0ff;
+            z-index: 1;
+            
+        }
+
+        .section-title {
+             color: #ff5f96;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+             background-color:  #1c1c1c;
+            padding: 2rem;
+            margin-bottom: 4rem;
+            
+            border-radius: 16px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #9aefff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);  
+            transition: transform 0.4s ease;
+             
+        }
+
+        .info-box:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 25px #00f0ff88;
+        }
+
+        h2 span {
+            color: #00f0ff;
+        }
+         
+          .footer-section {
+  animation: fadeInFooter 1s ease-in-out;
+}
+
+.footer-section a:hover {
+  color: #00f0ff !important;
+  transition: all 0.3s ease;
+}
+
+.footer-section .social-icons i:hover {
+  color: #00f0ff !important;
+  transform: scale(1.2);
+}
+
+@keyframes fadeInFooter {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+         
+        
+  </style>
+
+</head>
+<body class="text-dark">
+ 
+
+  <section>
+ <!-- Hero Section -->
+<section class="container-fluid text-white hero-bg d-flex align-items-center min-vh-100 position-relative">
+ 
+
+  <div class="floating-shapes"><span></span><span></span><span></span></div>
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Left Content -->
+      <div class="col-lg-6 text-center text-lg-start fade-in">
+        <p class="text-uppercase small">Hey There!</p>
+        <h1 class="display-4 fw-bold animated-text">
+          <span class="typed-text">I AM A DEVELOPER</span><span class="cursor">|</span>
+        </h1>
+        <p class="lead">Creative Art Director & Designer</p>
+        <div class="d-flex justify-content-center justify-content-lg-start gap-4 my-3 social-icons">
+          <i class="fab fa-twitter fs-4"></i>
+          <i class="fab fa-skype fs-4"></i>
+          <i class="fab fa-instagram fs-4"></i>
+          <i class="fab fa-dribbble fs-4"></i>
+          <i class="fab fa-vimeo fs-4"></i>
+        </div>
+        <a href="#" class="btn btn-light text-primary fw-semibold px-4 py-2 mt-2 shadow-sm">SEE MY WORK</a>
+      </div>
+
+  
+   
+   <!-- SVG Wave Divider -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 320">
+      <path fill="#fff" fill-opacity="1"
+        d="M0,256L80,229.3C160,203,320,149,480,144C640,139,800,181,960,192C1120,203,1280,181,1360,170.7L1440,160L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z">
+      </path>
+    </svg>
+  </div>
+ 
+</section>
+ 
+<!-- Stats Section -->
+<section class="container text-center py-5">
+  <div class="row g-4">
+    <div class="col-md-4"><div class="p-4 shadow rounded stat-card"><h2 class="text-primary">15k+</h2><p class="text-muted">Happy Customers</p></div></div>
+    <div class="col-md-4"><div class="p-4 shadow rounded stat-card"><h2 class="text-primary">12k+</h2><p class="text-muted">Tickets Solved</p></div></div>
+    <div class="col-md-4"><div class="p-4 shadow rounded stat-card"><h2 class="text-primary">9/10</h2><p class="text-muted">Average Rating</p></div></div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="container py-5">
+  <h2 class="text-center mb-4 section-title">About</h2>
+  <div class="about-box">
+    <p> Welcome to E-Notes, a simple and powerful platform designed to streamline the way you manage and share your notes digitally.
+
+Whether you're a student organizing lecture materials, a teacher sharing study content, or a professional keeping meeting notes—E-Notes makes storing, accessing, and managing notes easier than ever.</p>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section class="container py-5">
+  <h2 class="text-center mb-4 section-title"> Skills</h2>
+  <div class="skills-box">
+    <div class="mb-3"><label>UI/UX Design</label><div class="progress"><div class="progress-bar" style="width: 90%">90%</div></div></div>
+    <div class="mb-3"><label>spring Boot</label><div class="progress"><div class="progress-bar" style="width: 85%">85%</div></div></div>
+    <div class="mb-3"><label>HTML/CSS</label><div class="progress"><div class="progress-bar" style="width: 80%">80%</div></div></div>
+    <div class="mb-3"><label>Motion Graphics</label><div class="progress"><div class="progress-bar" style="width: 75%">75%</div></div></div>
+  </div>
+</section>
+
+
+ 
+
+ <!-- Stats Section -->
+<section class="container text-center py-5">
+ <h2 class="text-center mb-4 section-title"> Experience</h2>
+  <div class="row g-4">
+      <div class="col-md-4"><div class="p-4 shadow rounded stat-card"><h2 class="text-primary">Senior Art Director</h2><p class="text-muted"> Creative Studio Inc</p><p class="small text-secondary">2025 - Present</p><p>Leading a team of creatives and managing high-impact campaigns across branding and digital design.</p></div></div>
+    <div class="col-md-4"><div class="p-4 shadow rounded stat-card"><h2 class="text-primary">UI/UX Designer</h2><p class="text-muted">PixelCraft</p><p class="small text-secondary">2025 -2026 </p><p>Designed intuitive user interfaces and crafted seamless user experiences for various digital platforms.</p></div></div>
+    <div class="col-md-4"><div class="p-4 shadow rounded stat-card"><h2 class="text-primary">Graphic Designer</h2><p class="text-muted">DesignWave Studio</p><p class="small text-secondary">2024 - 2025</p><p>Specialized in branding, print design, and animation are also useful for both local and international clients.</p></div></div>
+  </div>
+  </div>
+</section>
+
+ 
+ 
+
+ 
+
+<!-- Projects Section -->
+<section class="container py-5">
+  <h2 class="text-center mb-4 section-title">Features</h2>
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4">
+      <div class="card border-0 shadow-sm project-card h-100">
+         
+        <div class="card-body"><h5 class="card-title"> 📤File Upload</h5><p class="card-text">The platform allows authenticated administrators to upload notes and documents in various formats. This is implemented using multipart file handling, enabling users to send file data via HTTP POST requests. The uploaded files are saved in a predefined server directory, and their metadata is stored in a relational database.
+
+        </p></div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="card border-0 shadow-sm project-card h-100">
+      
+     
+        <div class="card-body"><h5 class="card-title">🔐 User Authentication and Role-Based Access</h5><p class="card-text">Designed an intuitive mobile app UI for a social networking startup with 100k+ users.</p></div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="card border-0 shadow-sm project-card h-100">
+        
+        <div class="card-body"><h5 class="card-title">📂 Support for Multiple File Formats</h5><p class="card-text">The application supports a variety of document types such as PDF, Word (DOCX), Excel (XLSX), and image files (JPG, PNG). This makes the platform versatile for both academic and professional environments.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+
+<div class="container py-5">
+    <!-- Navbar -->
+    <nav class="d-flex justify-content-end mb-5" data-aos="fade-down" data-aos-delay="50">
+          
+    </nav>
+
+    <div class="row">
+        <!-- Left: Timeline -->
+        <div class="col-lg-6" data-aos="fade-right">
+            <h2 class="fw-bold mb-5"><span>PROF</span><span class="text-white">ILE</span></h2>
+            <div class="timeline-wrapper">
+                <div class="timeline-step"  data-aos="fade-up" data-aos-delay="100">
+                    <h5 class="section-title">Personal Info</h5>
+                    <p><strong>Name:</strong>Himanshu Sharma</p>
+                    <p><strong>Age:</strong> 21 Years</p>
+                    <p><strong>Gender:</strong> Male</p>
+                    <p><strong>Languages Known:</strong> Hindi, English</p>
+                </div>
+
+                <div class="timeline-step" data-aos="fade-up" data-aos-delay="200">
+                    <h5 class="section-title">Upload Notes (Admin)</h5>
+                    <p><strong></strong>PDF </p>
+                    <p><strong></strong> Images (.jpg, .png)</p>
+                    <p><strong></strong>Word (.docx)</p>
+                </div>
+
+                <div class="timeline-step" data-aos="fade-up" data-aos-delay="300">
+                    <h5 class="section-title"> Download Notes (All Users)</h5>
+                    <p> Responsive Design</p>
+                    <p>Desktop</p>
+                    <p>Mobile</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Boxes -->
+        <div class="col-lg-6">
+            <div class="info-box" data-aos="zoom-in" data-aos-delay="100">FULL STACK WEB DEVELOPER</div>
+            <div class="info-box" data-aos="zoom-in" data-aos-delay="200">JAVA</div>
+            <div class="info-box" data-aos="zoom-in" data-aos-delay="300">DSA</div>
+        </div>
+    </div>
+</div>
+
+
+
+
+ <footer class="footer-section bg-white text-dark pt-5 pb-4 shadow-sm">
+  <div class="container text-center text-md-start">
+    <div class="row text-center text-md-start">
+
+      <!-- Brand Info -->
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="fw-bold text-uppercase mb-4 text-primary">Himanshu Sharma</h5>
+        <p>Creative Full Stack Developer & Designer, passionate about crafting user-centric web experiences and solving real-world problems with code.</p>
+      </div>
+
+      <!-- Links -->
+      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h5 class="fw-bold text-uppercase mb-4 text-primary">Quick Links</h5>
+        <p><a href="#" class="text-dark text-decoration-none">Home</a></p>
+        <p><a href="#" class="text-dark text-decoration-none">About</a></p>
+        <p><a href="#" class="text-dark text-decoration-none">Skills</a></p>
+        <p><a href="#" class="text-dark text-decoration-none">Projects</a></p>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="fw-bold text-uppercase mb-4 text-primary">Contact</h5>
+        <p><i class="fas fa-home me-3 text-primary"></i> India, Uttar Pradesh</p>
+        <p><i class="fas fa-envelope me-3 text-primary"></i> youremail@example.com</p>
+         
+      </div>
+
+      <!-- Social Icons -->
+      <div class="col-md-4 col-lg-4 col-xl-3 mx-auto mt-3">
+        <h5 class="fw-bold text-uppercase mb-4 text-primary">Follow Me</h5>
+        <div class="social-icons d-flex justify-content-center justify-content-md-start gap-3">
+          <a href="https://www.facebook.com/" class="text-dark fs-4"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://x.com/?lang=en-in" class="text-dark fs-4"><i class="fab fa-twitter"></i></a>
+          <a href="https://in.linkedin.com/" class="text-dark fs-4"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/" class="text-dark fs-4"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <hr class="my-4" />
+    <div class="row text-center">
+      <div class="col">
+        <p class="mb-0 text-muted">© 2025 Himanshu Sharma. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+ 
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS JS -->
+ 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+ 
+ 
+ <script>
+    AOS.init({
+        duration: 1200,
+        once: true,
+        mirror: false
+    });
+</script>
+ 
+ 
+ 
+  
+ </section>
+ 
+
+</body>
+</html>
